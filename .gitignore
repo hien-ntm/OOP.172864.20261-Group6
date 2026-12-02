@@ -1,0 +1,32 @@
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+### Java / Maven / Gradle ###
+*.class
+*.log
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+target/
+build/
+.gradle/
+hs_err_pid*
+
+### Astah ###
+*.asta.bak
+
+### OS ###
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.DS_Store
+Thumbs.db
