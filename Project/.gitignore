@@ -1,2 +1,8 @@
 /bin/
 /target/
+
+target/
+.project
+.classpath
+.settings/
+*.launch
