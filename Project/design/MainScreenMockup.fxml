@@ -16,11 +16,11 @@
          <children>
             <HBox prefHeight="30.0" prefWidth="200.0" spacing="8.0">
                <children>
-                  <Button mnemonicParsing="false" text="Insert" />
-                  <Button mnemonicParsing="false" text="Delete" />
-                  <Button mnemonicParsing="false" text="Update" />
-                  <Button mnemonicParsing="false" text="Traverse" />
-                  <Button mnemonicParsing="false" text="Search" />
+                  <Button fx:id="insertButton" mnemonicParsing="false" text="Insert" />
+                  <Button fx:id="deleteButton" mnemonicParsing="false" text="Delete" />
+                  <Button fx:id="updateButton" mnemonicParsing="false" text="Update" />
+                  <Button fx:id="traverseButton" mnemonicParsing="false" text="Traverse" />
+                  <Button fx:id="searchButton" mnemonicParsing="false" text="Search" />
                </children>
                <padding>
                   <Insets left="8.0" right="8.0" top="8.0" />
@@ -28,7 +28,7 @@
             </HBox>
             <HBox prefHeight="10.0" prefWidth="200.0">
                <children>
-                  <Label text="Current Tree Type">
+                  <Label fx:id="CurrentTreeTypeLabel" text="Current Tree Type">
                      <HBox.margin>
                         <Insets />
                      </HBox.margin>
@@ -47,7 +47,7 @@
             <VBox prefHeight="200.0" prefWidth="100.0">
                <children>
                   <Label text="Tree Visualization" />
-                  <Pane prefHeight="200.0" prefWidth="200.0" />
+                  <Pane fx:id="treeDisplayPane" prefHeight="200.0" prefWidth="200.0" />
                </children>
                <padding>
                   <Insets bottom="8.0" left="8.0" right="8.0" />
@@ -58,7 +58,7 @@
                      <padding>
                         <Insets bottom="8.0" left="8.0" right="8.0" />
                      </padding></Label>
-                  <TextArea prefHeight="200.0" prefWidth="200.0" />
+                  <TextArea fx:id="pseudoCodeArea" prefHeight="200.0" prefWidth="200.0" />
                </children>
             </VBox>
          </items>
@@ -69,12 +69,12 @@
          <children>
             <HBox spacing="8.0">
                <children>
-                  <Button mnemonicParsing="false" text="Undo" />
-                  <Button mnemonicParsing="false" text="Redo" />
-                  <Button mnemonicParsing="false" text="Step Backward" />
-                  <Button mnemonicParsing="false" text="Pause" />
-                  <Button mnemonicParsing="false" text="Continue" />
-                  <Button mnemonicParsing="false" text="Step Forward" />
+                  <Button fx:id="undoButton" mnemonicParsing="false" text="Undo" />
+                  <Button fx:id="redoButton" mnemonicParsing="false" text="Redo" />
+                  <Button fx:id="stepBackwardButton" mnemonicParsing="false" text="Step Backward" />
+                  <Button fx:id="pauseButton" mnemonicParsing="false" text="Pause" />
+                  <Button fx:id="continueButton" mnemonicParsing="false" text="Continue" />
+                  <Button fx:id="stepForwardButton" mnemonicParsing="false" text="Step Forward" />
                </children>
                <padding>
                   <Insets left="8.0" right="8.0" top="8.0" />
@@ -82,9 +82,9 @@
             </HBox>
             <HBox prefHeight="20.0" prefWidth="200.0" spacing="20.0">
                <children>
-                  <Label text="Execution Result" />
-                  <Label text="Status: Ready" />
-                  <Label text="Traversal Order: -" />
+                  <Label fx:id="executionResultLabel" text="Execution Result" />
+                  <Label fx:id="statusLabel" text="Status: Ready" />
+                  <Label fx:id="traversalOrderLabel" text="Traversal Order: -" />
                </children>
                <padding>
                   <Insets left="8.0" right="8.0" />

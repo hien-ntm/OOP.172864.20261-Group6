@@ -7,7 +7,6 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
 <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <Label alignment="CENTER" prefHeight="100.0" prefWidth="735.0" text="Tree Visualization System">
@@ -22,22 +21,22 @@
       </Label>
       <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="20.0">
          <children>
-            <Button mnemonicParsing="false" text="Generic Tree">
+            <Button fx:id="genericTreeButton" mnemonicParsing="false" text="Generic Tree">
                <padding>
                   <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                </padding>
             </Button>
-            <Button layoutX="10.0" layoutY="10.0" mnemonicParsing="false" text="Binary Tree">
+            <Button fx:id="binaryTreeButton" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" text="Binary Tree">
                <padding>
                   <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                </padding>
             </Button>
-            <Button layoutX="10.0" layoutY="35.0" mnemonicParsing="false" text="Balanced Tree">
+            <Button fx:id="balancedTreeButton" layoutX="10.0" layoutY="35.0" mnemonicParsing="false" text="Balanced Tree">
                <padding>
                   <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                </padding>
             </Button>
-            <Button layoutX="10.0" layoutY="61.0" mnemonicParsing="false" text="Balanced Binary Tree">
+            <Button fx:id="balancedBinaryTreeButton" layoutX="10.0" layoutY="61.0" mnemonicParsing="false" text="Balanced Binary Tree">
                <padding>
                   <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                </padding>
@@ -49,8 +48,8 @@
       </VBox>
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="100.0">
          <children>
-            <Button mnemonicParsing="false" text="Help" />
-            <Button layoutX="289.0" layoutY="26.0" mnemonicParsing="false" text="Quit" />
+            <Button fx:id="helpButton" mnemonicParsing="false" text="Help" />
+            <Button fx:id="quitButton" layoutX="289.0" layoutY="26.0" mnemonicParsing="false" text="Quit" />
          </children>
          <padding>
             <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
