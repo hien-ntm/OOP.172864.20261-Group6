@@ -57,7 +57,7 @@
             <VBox spacing="6.0">
                <children>
                   <Label text="Pseudo Code" />
-                  <TextArea fx:id="pseudoCodeArea" editable="false" wrapText="true" VBox.vgrow="ALWAYS" />
+                  <TextArea fx:id="pseudoCodeArea" editable="false" style="-fx-font-family: 'Consolas', 'Monospaced'; -fx-font-size: 13px;" wrapText="false" VBox.vgrow="ALWAYS" />
                </children>
                <padding>
                   <Insets bottom="8.0" left="8.0" right="8.0" top="4.0" />
@@ -71,12 +71,12 @@
          <children>
             <HBox alignment="CENTER_LEFT" spacing="8.0">
                <children>
-                  <Button fx:id="undoButton" mnemonicParsing="false" text="Undo" />
-                  <Button fx:id="redoButton" mnemonicParsing="false" text="Redo" />
-                  <Button fx:id="stepBackwardButton" mnemonicParsing="false" text="Step Backward" />
-                  <Button fx:id="pauseButton" mnemonicParsing="false" text="Pause" />
-                  <Button fx:id="continueButton" mnemonicParsing="false" text="Continue" />
-                  <Button fx:id="stepForwardButton" mnemonicParsing="false" text="Step Forward" />
+                  <Button fx:id="undoButton" mnemonicParsing="false" onAction="#onUndo" text="Undo" />
+			      <Button fx:id="redoButton" mnemonicParsing="false" onAction="#onRedo" text="Redo" />
+			      <Button fx:id="stepBackwardButton" mnemonicParsing="false" onAction="#onStepBackward" text="Step Backward" />
+			      <Button fx:id="pauseButton" mnemonicParsing="false" onAction="#onPause" text="Pause" />
+			      <Button fx:id="continueButton" mnemonicParsing="false" onAction="#onContinue" text="Continue" />
+			      <Button fx:id="stepForwardButton" mnemonicParsing="false" onAction="#onStepForward" text="Step Forward" />
                   <Region HBox.hgrow="ALWAYS" />
                   <Label text="Progress:" />
                   <ProgressBar fx:id="executionProgressBar" prefWidth="150.0" progress="0.0" />
