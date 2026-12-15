@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.VisualizationController">
+   <top>
+      <VBox spacing="6.0" BorderPane.alignment="CENTER">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="8.0">
+			   <children>
+			      <Button fx:id="createButton" mnemonicParsing="false" onAction="#onCreate" text="Create" />
+			      <Button fx:id="insertButton" mnemonicParsing="false" onAction="#onInsert" text="Insert" />
+			      <Button fx:id="deleteButton" mnemonicParsing="false" onAction="#onDelete" text="Delete" />
+			      <Button fx:id="updateButton" mnemonicParsing="false" onAction="#onUpdate" text="Update" />
+			      <Button fx:id="traverseButton" mnemonicParsing="false" onAction="#onTraverse" text="Traverse" />
+			      <Button fx:id="searchButton" mnemonicParsing="false" onAction="#onSearch" text="Search" />
+			      <Region HBox.hgrow="ALWAYS" />
+			      <Button fx:id="backButton" mnemonicParsing="false" onAction="#onBackToMenu" text="Back to Menu" />
+			   </children>
+			   <padding>
+			      <Insets left="8.0" right="8.0" top="8.0" />
+			   </padding>
+			</HBox>
+            <HBox alignment="CENTER_LEFT">
+               <children>
+                  <Label fx:id="currentTreeTypeLabel" text="Current Tree Type: -" />
+               </children>
+               <padding>
+                  <Insets bottom="4.0" left="8.0" right="8.0" />
+               </padding>
+            </HBox>
+         </children>
+      </VBox>
+   </top>
+   <center>
+      <SplitPane dividerPositions="0.65" BorderPane.alignment="CENTER">
+         <items>
+            <VBox spacing="6.0">
+               <children>
+                  <Label text="Tree Visualization" />
+                  <Pane fx:id="treeDisplayPane" style="-fx-background-color: #ffffff; -fx-border-color: #cccccc;" VBox.vgrow="ALWAYS" />
+               </children>
+               <padding>
+                  <Insets bottom="8.0" left="8.0" right="8.0" top="4.0" />
+               </padding>
+            </VBox>
+            <VBox spacing="6.0">
+               <children>
+                  <Label text="Pseudo Code" />
+                  <TextArea fx:id="pseudoCodeArea" editable="false" wrapText="true" VBox.vgrow="ALWAYS" />
+               </children>
+               <padding>
+                  <Insets bottom="8.0" left="8.0" right="8.0" top="4.0" />
+               </padding>
+            </VBox>
+         </items>
+      </SplitPane>
+   </center>
+   <bottom>
+      <VBox spacing="6.0" BorderPane.alignment="CENTER">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="8.0">
+               <children>
+                  <Button fx:id="undoButton" mnemonicParsing="false" text="Undo" />
+                  <Button fx:id="redoButton" mnemonicParsing="false" text="Redo" />
+                  <Button fx:id="stepBackwardButton" mnemonicParsing="false" text="Step Backward" />
+                  <Button fx:id="pauseButton" mnemonicParsing="false" text="Pause" />
+                  <Button fx:id="continueButton" mnemonicParsing="false" text="Continue" />
+                  <Button fx:id="stepForwardButton" mnemonicParsing="false" text="Step Forward" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Label text="Progress:" />
+                  <ProgressBar fx:id="executionProgressBar" prefWidth="150.0" progress="0.0" />
+               </children>
+               <padding>
+                  <Insets left="8.0" right="8.0" top="8.0" />
+               </padding>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="20.0">
+               <children>
+                  <Label fx:id="executionResultLabel" text="Execution Result: -" />
+                  <Label fx:id="statusLabel" text="Status: Ready" />
+                  <Label fx:id="traversalOrderLabel" text="Traversal Order: -" />
+               </children>
+               <padding>
+                  <Insets bottom="8.0" left="8.0" right="8.0" />
+               </padding>
+            </HBox>
+         </children>
+      </VBox>
+   </bottom>
+</BorderPane>
