@@ -6,3 +6,6 @@ target/
 .classpath
 .settings/
 *.launch
+
+.idea/
+*.iml
