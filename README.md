@@ -6,7 +6,7 @@ A Java 21 + JavaFX 21 desktop application for visualizing and explaining core op
 
 ## Demo Video
 
-* **Application Demo:** `[https://drive.google.com/file/d/1OlSMGoLXJ5cJsSImfop6tZMpie-77O3N/view]`
+* **Application Demo:** [Watch Demo Video](https://www.google.com/search?q=https%3A%2F%2Fdrive.google.com%2Ffile%2Fd%2F1OlSMGoLXJ5cJsSImfop6tZMpie-77O3N%2Fview)
 
 ---
 
@@ -17,7 +17,7 @@ A Java 21 + JavaFX 21 desktop application for visualizing and explaining core op
 | **TV1** (Leader) | Lê Mạnh Trường | `202416375` | `app`, `controller`, `view`, `resources/view/*.fxml`, General Class Diagram, integration coordination |
 | **TV2** | Đặng Đình Khánh | `202400052` | `model`, `constraint`, model & constraint unit tests, Model/Constraint Class Diagram |
 | **TV3** | Nguyễn Trần Minh Hiến | `202416198` | `operation`, `traversal`, operation/traversal/integration tests, Operation/Traversal Class Diagram, full-app wiring & report |
-| **TV4** | Ngô Minh Hiến | `202416486` | `playback`, playback & history unit tests, Playback/History Class Diagram |
+| **TV4** | Ngô Minh Hiến | `202416486` | `playback`, playback & history unit tests, Playback/History Class Diagram, presentation & demo video |
 
 ---
 
@@ -41,23 +41,26 @@ A Java 21 + JavaFX 21 desktop application for visualizing and explaining core op
 ```text
 OOP.172864.20261-Group6/
 ├── README.md
-├── report/                             # Capstone report (.docx)
 └── Project/
-    ├── pom.xml                         # Maven configuration (Java 21, JavaFX 21.0.13, JUnit 5.11.4)
-    ├── design/                         # Astah (.asta) files and exported (.png) UML diagrams
+    ├── pom.xml                                 # Maven configuration (Java 21, JavaFX 21.0.13, JUnit 5.11.4)
+    ├── design/                                 # Astah (.asta) files and exported (.png) UML diagrams
+    ├── presentation/
+    │   └── Group6_OOP_Presentation.pptx        # Final presentation slides
+    ├── report/
+    │   └── Report.docx                         # Capstone project report
     └── src/
         ├── main/
         │   ├── java/
-        │   │   ├── app/                # Main, Launcher
-        │   │   ├── controller/         # MainMenuController, VisualizationController
-        │   │   ├── view/               # TreeRenderer
-        │   │   ├── model/              # Tree, TreeNode, TreeType, TreeFactory, 4 tree variants
-        │   │   ├── constraint/         # TreeConstraint, MaxChildrenConstraint, BalanceConstraint
-        │   │   ├── operation/          # Operation, 6 concrete operations, ExecutionStep, PseudoCode
-        │   │   ├── traversal/          # TraversalStrategy, DFSTraversal, BFSTraversal
-        │   │   └── playback/           # ExecutionPlayer, HistoryManager, TreeSnapshot, PlaybackState
-        │   └── resources/view/         # main-menu.fxml, visualization.fxml
-        └── test/java/                  # JUnit 5 unit & integration tests
+        │   │   ├── app/                        # Main, Launcher
+        │   │   ├── controller/                 # MainMenuController, VisualizationController
+        │   │   ├── view/                       # TreeRenderer
+        │   │   ├── model/                      # Tree, TreeNode, TreeType, TreeFactory, 4 tree variants
+        │   │   ├── constraint/                 # TreeConstraint, MaxChildrenConstraint, BalanceConstraint
+        │   │   ├── operation/                  # Operation, 6 concrete operations, ExecutionStep, PseudoCode
+        │   │   ├── traversal/                  # TraversalStrategy, DFSTraversal, BFSTraversal
+        │   │   └── playback/                   # ExecutionPlayer, HistoryManager, TreeSnapshot, PlaybackState
+        │   └── resources/view/                 # main-menu.fxml, visualization.fxml
+        └── test/java/                          # JUnit 5 unit & integration tests
 ```
 
 ---
