@@ -1,7 +1,11 @@
 package controller;
 
 import java.io.IOException;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -26,6 +30,8 @@ import javafx.scene.control.TextInputDialog;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
+import view.TreeRenderer;
+import view.TreeRenderer.RenderNode;
 
 public class VisualizationController {
     // Operation Toolbar
@@ -59,6 +65,30 @@ public class VisualizationController {
     @FXML private Label traversalOrderLabel;
 
     private String currentTreeType = "";
+    private TreeRenderer treeRenderer;
+    private RenderNode currentSampleRoot;
+    
+    // Biến giả lập để test Playback & Pseudocode
+    private List<String> currentCodeLines = List.of();
+    private int mockStepIndex = -1;
+    private int mockTotalSteps = 0;
+    private boolean isPlaying = false;
+    
+    public void initialize() {
+        treeRenderer = new TreeRenderer(treeDisplayPane);
+        treeDisplayPane.widthProperty().addListener((obs, oldVal, newVal) -> redrawSample());
+
+        // Ban đầu chưa có thao tác nào nên khóa các nút Playback & History
+        updatePlaybackControls(false, false, false, false, false, false);
+    }
+    
+    private void redrawSample() {
+        if (currentSampleRoot != null) {
+            Set<Integer> sampleHighlights = new HashSet<>();
+            sampleHighlights.add(isBinaryTreeType() ? 15 : 3);
+            treeRenderer.renderTree(currentSampleRoot, sampleHighlights);
+        }
+    }
 
     public void setTreeType(String treeType) {
         this.currentTreeType = treeType;
@@ -236,7 +266,15 @@ public class VisualizationController {
 
         dialog.showAndWait().ifPresent(strategy -> {
             statusLabel.setText("Status: Traverse requested (" + strategy + ")");
-            // TODO: Gọi TraverseOperation(strategy)
+            // Nạp dữ liệu giả lập để bấm thử các nút Step Forward/Backward ngay
+            startMockPlayback(Arrays.asList(
+                "1. Initialize visited list and structure (" + strategy + ")",
+                "2. Push/Enqueue root node",
+                "3. While structure is not empty:",
+                "4.    Pop/Dequeue node and visit",
+                "5.    Add unvisited children to structure"
+            ));
+            // TODO [TV3/TV4]: Thay bằng TraverseOperation + ExecutionPlayer
         });
     }
 
@@ -251,11 +289,111 @@ public class VisualizationController {
             try {
                 int target = Integer.parseInt(input.trim());
                 statusLabel.setText("Status: Search requested (target=" + target + ")");
-                // TODO: Gọi SearchOperation(target)
+                startMockPlayback(Arrays.asList(
+                        "1. If root is null -> return NOT FOUND",
+                        "2. Check current node == " + target,
+                        "3. Traverse children until target is matched",
+                        "4. Return search result"
+                    ));
+                    // TODO [TV3/TV4]: Thay bằng SearchOperation + ExecutionPlayer
             } catch (NumberFormatException e) {
                 showError("Invalid Input", "Please enter a valid integer value.");
             }
         });
+    }
+    
+ // ==================== 6 PLAYBACK & HISTORY CONTROLS ====================
+
+    @FXML
+    private void onUndo(ActionEvent event) {
+        // TODO [TV4]: currentTree = historyManager.undo(currentTree); refreshView();
+        statusLabel.setText("Status: Undo triggered");
+    }
+
+    @FXML
+    private void onRedo(ActionEvent event) {
+        // TODO [TV4]: currentTree = historyManager.redo(currentTree); refreshView();
+        statusLabel.setText("Status: Redo triggered");
+    }
+
+    @FXML
+    private void onStepBackward(ActionEvent event) {
+        // TODO [TV4]: executionPlayer.stepBackward();
+        if (mockStepIndex > 0) {
+            mockStepIndex--;
+            refreshMockPlaybackUI();
+        }
+    }
+
+    @FXML
+    private void onPause(ActionEvent event) {
+        // TODO [TV4]: executionPlayer.pause();
+        isPlaying = false;
+        statusLabel.setText("Status: Paused at step " + (mockStepIndex + 1) + "/" + mockTotalSteps);
+        refreshMockPlaybackUI();
+    }
+
+    @FXML
+    private void onContinue(ActionEvent event) {
+        // TODO [TV4]: executionPlayer.continuePlayback();
+        isPlaying = true;
+        statusLabel.setText("Status: Playing...");
+        refreshMockPlaybackUI();
+    }
+
+    @FXML
+    private void onStepForward(ActionEvent event) {
+        // TODO [TV4]: executionPlayer.stepForward();
+        if (mockStepIndex < mockTotalSteps - 1) {
+            mockStepIndex++;
+            refreshMockPlaybackUI();
+        }
+    }
+    
+    // ==================== UI SYNC HELPERS ====================
+    
+    private void startMockPlayback(List<String> codeLines) {
+        this.currentCodeLines = codeLines;
+        this.mockTotalSteps = codeLines.size();
+        this.mockStepIndex = 0;
+        this.isPlaying = false;
+        refreshMockPlaybackUI();
+    }
+
+    private void refreshMockPlaybackUI() {
+        renderPseudoCode(currentCodeLines, mockStepIndex);
+        double progress = (mockTotalSteps <= 1) ? 1.0 : (double) mockStepIndex / (mockTotalSteps - 1);
+        executionProgressBar.setProgress(progress);
+
+        boolean canBack = mockStepIndex > 0;
+        boolean canForward = mockStepIndex < mockTotalSteps - 1;
+        updatePlaybackControls(true, false, canBack, canForward, isPlaying, !isPlaying && canForward);
+    }
+
+    // Hiển thị danh sách pseudocode và đánh dấu mũi tên vào dòng đang thực thi (0-based index).
+    public void renderPseudoCode(List<String> lines, int activeLineIndex) {
+        if (lines == null || lines.isEmpty()) {
+            pseudoCodeArea.clear();
+            return;
+        }
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < lines.size(); i++) {
+            String prefix = (i == activeLineIndex) ? "▶ " : "  ";
+            sb.append(prefix).append(lines.get(i)).append("\n");
+        }
+        pseudoCodeArea.setText(sb.toString());
+    }
+
+    // Đồng bộ trạng thái bật/tắt của 6 nút Playback và History.
+    public void updatePlaybackControls(boolean canUndo, boolean canRedo,
+                                       boolean canStepBack, boolean canStepForward,
+                                       boolean canPause, boolean canContinue) {
+        undoButton.setDisable(!canUndo);
+        redoButton.setDisable(!canRedo);
+        stepBackwardButton.setDisable(!canStepBack);
+        stepForwardButton.setDisable(!canStepForward);
+        pauseButton.setDisable(!canPause);
+        continueButton.setDisable(!canContinue);
     }
 
     // ==================== NAVIGATION & ALERTS ====================
