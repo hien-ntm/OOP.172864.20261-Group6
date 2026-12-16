@@ -1,24 +1,26 @@
 package app;
 
-
 import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Label;
-import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
 public class Main extends Application {
 
     @Override
-    public void start(Stage primaryStage) {
-        Label label = new Label("Hello JavaFX - TV1!");
+    public void start(Stage stage) throws Exception {
+        FXMLLoader loader = new FXMLLoader(
+            getClass().getResource("/view/main-menu.fxml")
+        );
 
-        StackPane root = new StackPane(label);
-        Scene scene = new Scene(root, 600, 400);
+        Parent root = loader.load();
+        Scene scene = new Scene(root);
 
-        primaryStage.setTitle("TV1 - Tree Visualization System");
-        primaryStage.setScene(scene);
-        primaryStage.show();
+        stage.setTitle("Tree Visualization System");
+        stage.setScene(scene);
+        stage.setResizable(true);
+        stage.show();
     }
 
     public static void main(String[] args) {
