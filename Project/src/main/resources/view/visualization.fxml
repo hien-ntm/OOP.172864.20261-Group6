@@ -7,6 +7,7 @@
 <?import javafx.scene.control.SplitPane?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.Region?>
@@ -48,7 +49,11 @@
             <VBox spacing="6.0">
                <children>
                   <Label text="Tree Visualization" />
-                  <Pane fx:id="treeDisplayPane" style="-fx-background-color: #ffffff; -fx-border-color: #cccccc;" VBox.vgrow="ALWAYS" />
+                  <ScrollPane fx:id="treeScrollPane" pannable="true" style="-fx-background: #ffffff; -fx-background-color: #ffffff;" VBox.vgrow="ALWAYS">
+				   <content>
+				      <Pane fx:id="treeDisplayPane" style="-fx-background-color: #ffffff;" />
+				   </content>
+				</ScrollPane>
                </children>
                <padding>
                   <Insets bottom="8.0" left="8.0" right="8.0" top="4.0" />

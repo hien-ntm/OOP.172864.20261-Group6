@@ -87,6 +87,7 @@ public class VisualizationController {
     public void initialize() {
         treeRenderer = new TreeRenderer(treeDisplayPane);
         executionPlayer.setOnStepChanged(this::refreshPlaybackView);
+        executionPlayer.setStepDelayMs(1200); // 1.2 giây mỗi bước (hoặc 1000 cho 1 giây)
         treeDisplayPane.widthProperty().addListener((obs, oldVal, newVal) -> redrawCurrentTree());
         updatePlaybackControls(false, false, false, false, false, false);
     }
