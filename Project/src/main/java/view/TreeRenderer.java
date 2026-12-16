@@ -76,8 +76,25 @@ public class TreeRenderer {
         HighlightType effectiveType = (highlightType != null) ? highlightType : HighlightType.NONE;
 
         computeSubtreeWidth(root);
-        double paneWidth = canvas.getWidth() > 0 ? canvas.getWidth() : 560.0;
-        double startX = Math.max(paneWidth / 2.0, root.subtreeWidth / 2.0 + 30.0);
+        int levels = computeTreeHeight(root);
+        double treeHeight = (levels - 1) * VERTICAL_GAP + TOP_PADDING * 2;
+
+        // Lấy kích thước khung nhìn thực tế của ScrollPane viewport
+        double viewportWidth = 560.0;
+        double viewportHeight = 400.0;
+        if (canvas.getParent() != null && canvas.getParent().getLayoutBounds().getWidth() > 0) {
+            viewportWidth = canvas.getParent().getLayoutBounds().getWidth();
+            viewportHeight = canvas.getParent().getLayoutBounds().getHeight();
+        }
+
+        double requiredWidth = Math.max(viewportWidth, root.subtreeWidth + 80.0);
+        double requiredHeight = Math.max(viewportHeight, treeHeight + 40.0);
+
+        // Cập nhật kích thước thật của Pane để ScrollPane tự bật thanh cuộn ngang/dọc
+        canvas.setMinSize(requiredWidth, requiredHeight);
+        canvas.setPrefSize(requiredWidth, requiredHeight);
+
+        double startX = requiredWidth / 2.0;
         assignPositions(root, startX, TOP_PADDING);
 
         drawEdges(root);
@@ -124,6 +141,20 @@ public class TreeRenderer {
             }
         }
         return node.subtreeWidth;
+    }
+    
+    private int computeTreeHeight(RenderNode node) {
+        if (node == null) {
+            return 0;
+        }
+        if (node.isBinary) {
+            return 1 + Math.max(computeTreeHeight(node.left), computeTreeHeight(node.right));
+        }
+        int maxChildHeight = 0;
+        for (RenderNode child : node.children) {
+            maxChildHeight = Math.max(maxChildHeight, computeTreeHeight(child));
+        }
+        return 1 + maxChildHeight;
     }
 
     private void assignPositions(RenderNode node, double x, double y) {
